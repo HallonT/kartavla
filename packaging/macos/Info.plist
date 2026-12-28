@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>ArtMapper</string>
+	<string>Kartavla</string>
 	<key>CFBundleDisplayName</key>
-	<string>ArtMapper</string>
+	<string>Kartavla</string>
 	<key>CFBundleIdentifier</key>
-	<string>app.artmapper.ArtMapper</string>
+	<string>app.kartavla.Kartavla</string>
 	<key>CFBundleExecutable</key>
-	<string>artmapper</string>
+	<string>kartavla</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
@@ -30,9 +30,9 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>app.artmapper.project</string>
+			<string>app.kartavla.project</string>
 			<key>UTTypeDescription</key>
-			<string>ArtMapper Project</string>
+			<string>Kartavla Project</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.json</string>
@@ -50,14 +50,14 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>ArtMapper Project</string>
+			<string>Kartavla Project</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>app.artmapper.project</string>
+				<string>app.kartavla.project</string>
 			</array>
 		</dict>
 	</array>

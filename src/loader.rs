@@ -342,7 +342,7 @@ mod tests {
     #[ignore = "needs the imported Minnesota region"]
     fn loads_tiles_and_renders_a_preview() {
         let ctx = egui::Context::default();
-        let mut store = TileStore::new(crate::app::cache_dir());
+        let mut store = TileStore::new(crate::dirs::cache_dir());
         let mut canvas = PosterCanvas::new(44.95, -93.25);
         (canvas.width_mm, canvas.height_mm) = (300.0, 400.0);
         canvas.meters_per_mm = 25.0;
@@ -378,7 +378,7 @@ mod tests {
     }
 
     /// Downloads and imports Minnesota into the app's real cache, then loads
-    /// downtown Minneapolis from it and writes a PNG to `ARTMAPPER_PNG` when
+    /// downtown Minneapolis from it and writes a PNG to `KARTAVLA_PNG` when
     /// set: `cargo test --release -- --ignored imports_minnesota --nocapture`.
     #[test]
     #[ignore = "downloads about 300 MB from Geofabrik"]
@@ -386,7 +386,7 @@ mod tests {
         use crate::osm::{geofabrik, local, pbf};
         use std::sync::atomic::AtomicBool;
 
-        let cache = crate::app::cache_dir();
+        let cache = crate::dirs::cache_dir();
         let ua = crate::app::USER_AGENT;
         let index = geofabrik::Index::load(&cache, ua).unwrap();
         let region = index.find(44.9778, -93.2650).unwrap().clone();
@@ -438,7 +438,7 @@ mod tests {
             data.features.len(),
             start.elapsed()
         );
-        if let Ok(png) = std::env::var("ARTMAPPER_PNG") {
+        if let Ok(png) = std::env::var("KARTAVLA_PNG") {
             let scene = Scene::build(&data, &canvas);
             render::render(&scene, &Style::classic(), 6.0)
                 .unwrap()
@@ -449,7 +449,7 @@ mod tests {
 
     /// Downloads and imports Sweden into the app's real cache, then draws
     /// central Stockholm, where the sea meets lake Mälaren, in Nordic (sea
-    /// filled) and Classic (shore drawn) to `ARTMAPPER_PNG_DIR`:
+    /// filled) and Classic (shore drawn) to `KARTAVLA_PNG_DIR`:
     /// `cargo test --release -- --ignored imports_sweden --nocapture`.
     #[test]
     #[ignore = "downloads about 800 MB from Geofabrik"]
@@ -458,7 +458,7 @@ mod tests {
         use crate::style::Preset;
         use std::sync::atomic::AtomicBool;
 
-        let cache = crate::app::cache_dir();
+        let cache = crate::dirs::cache_dir();
         let ua = crate::app::USER_AGENT;
         let index = geofabrik::Index::load(&cache, ua).unwrap();
         let region = index.find(59.3250, 18.0900).unwrap().clone();
@@ -503,7 +503,7 @@ mod tests {
             .filter(|f| matches!(f.id, crate::osm::ElementId::Sea(_)))
             .count();
         assert!(seas > 0, "no sea around Stockholm");
-        if let Ok(dir) = std::env::var("ARTMAPPER_PNG_DIR") {
+        if let Ok(dir) = std::env::var("KARTAVLA_PNG_DIR") {
             let scene = Scene::build(&data, &canvas);
             for preset in [Preset::Nordic, Preset::Classic] {
                 render::render(&scene, &preset.style(), 3.0)

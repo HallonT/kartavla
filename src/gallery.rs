@@ -1,6 +1,6 @@
 //! Draws the pictures in the readme: one Minneapolis poster per style preset.
 //! `cargo test --release -- --ignored preset_gallery`, which writes them to
-//! `docs/images` (or `ARTMAPPER_GALLERY`).
+//! `docs/images` (or `KARTAVLA_GALLERY`).
 
 use tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
 
@@ -40,7 +40,7 @@ fn file_names_are_kebab_case() {
 #[ignore = "needs the imported Minnesota region; writes the readme pictures"]
 fn preset_gallery() {
     let dir: std::path::PathBuf =
-        std::env::var("ARTMAPPER_GALLERY").map_or_else(|_| "docs/images".into(), Into::into);
+        std::env::var("KARTAVLA_GALLERY").map_or_else(|_| "docs/images".into(), Into::into);
     std::fs::create_dir_all(&dir).unwrap();
 
     // A 50 × 70 cm poster of Minneapolis, about 14 km across.
@@ -49,7 +49,7 @@ fn preset_gallery() {
     let b = canvas.bounds();
     let tiles = tiles_covering(b.south, b.west, b.north, b.east);
     let ctx = eframe::egui::Context::default();
-    let mut store = TileStore::new(crate::app::cache_dir());
+    let mut store = TileStore::new(crate::dirs::cache_dir());
     let data = loop {
         match store.request(tiles.clone(), &ctx) {
             TileStatus::Ready(data) => break data,

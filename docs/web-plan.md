@@ -1,6 +1,6 @@
 # Web app plan (not started)
 
-Ideas for hosting ArtMapper as a web app, so people can make posters without
+Ideas for hosting Kartavla as a web app, so people can make posters without
 installing anything. The desktop app comes first; this is for later.
 
 ## Verdict

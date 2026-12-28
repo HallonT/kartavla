@@ -349,13 +349,13 @@ mod tests {
         assert_eq!(unpack(MISSING), None);
     }
 
-    /// Imports a real extract: `ARTMAPPER_PBF=path/to/file.osm.pbf cargo
+    /// Imports a real extract: `KARTAVLA_PBF=path/to/file.osm.pbf cargo
     /// test --release -- --ignored imports_a_real_extract --nocapture`.
     #[test]
-    #[ignore = "needs an .osm.pbf file in ARTMAPPER_PBF"]
+    #[ignore = "needs an .osm.pbf file in KARTAVLA_PBF"]
     fn imports_a_real_extract() {
-        let pbf = std::env::var("ARTMAPPER_PBF").expect("set ARTMAPPER_PBF");
-        let out = std::env::temp_dir().join("artmapper-test-region");
+        let pbf = std::env::var("KARTAVLA_PBF").expect("set KARTAVLA_PBF");
+        let out = std::env::temp_dir().join("kartavla-test-region");
         let start = std::time::Instant::now();
         let summary = import(
             Path::new(&pbf),

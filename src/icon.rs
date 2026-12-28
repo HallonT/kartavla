@@ -99,7 +99,7 @@ fn app_icon() {
         })
         .collect();
     std::fs::create_dir_all("packaging/windows").unwrap();
-    std::fs::write("packaging/windows/artmapper.ico", ico(&pngs)).unwrap();
+    std::fs::write("packaging/windows/kartavla.ico", ico(&pngs)).unwrap();
     let (_, png256) = pngs.last().unwrap();
     std::fs::write("packaging/windows/icon-256.png", png256).unwrap();
 }

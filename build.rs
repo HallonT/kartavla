@@ -2,12 +2,12 @@
 //! Explorer, the taskbar and the installer show them.
 
 fn main() {
-    println!("cargo:rerun-if-changed=packaging/windows/artmapper.ico");
+    println!("cargo:rerun-if-changed=packaging/windows/kartavla.ico");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
         let mut res = winresource::WindowsResource::new();
-        res.set_icon("packaging/windows/artmapper.ico");
-        res.set("ProductName", "ArtMapper");
-        res.set("FileDescription", "ArtMapper");
+        res.set_icon("packaging/windows/kartavla.ico");
+        res.set("ProductName", "Kartavla");
+        res.set("FileDescription", "Kartavla");
         res.compile().expect("Windows resources");
     }
 }

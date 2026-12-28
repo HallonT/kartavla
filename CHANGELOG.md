@@ -1,11 +1,17 @@
 # Changelog
 
-All notable changes to ArtMapper are documented in this file.
+All notable changes to Kartavla (ArtMapper up to 0.2.1) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- ArtMapper is now called Kartavla. Downloaded maps and settings move over
+  the first time it starts. On Windows the installer updates ArtMapper in
+  place; on a Mac, delete the old ArtMapper app yourself.
 
 ## [0.2.1] - 2026-12-12
 
@@ -89,9 +95,9 @@ First release.
 - A macOS app (a universal disk image for Apple Silicon and Intel) and a
   Windows installer, built on GitHub.
 
-[Unreleased]: https://github.com/hallonterror/artmapper/compare/0.2.1...HEAD
-[0.2.1]: https://github.com/hallonterror/artmapper/compare/0.2.0...0.2.1
-[0.2.0]: https://github.com/hallonterror/artmapper/compare/0.1.2...0.2.0
-[0.1.2]: https://github.com/hallonterror/artmapper/compare/0.1.1...0.1.2
-[0.1.1]: https://github.com/hallonterror/artmapper/compare/0.1.0...0.1.1
-[0.1.0]: https://github.com/hallonterror/artmapper/releases/tag/0.1.0
+[Unreleased]: https://github.com/HallonT/kartavla/compare/0.2.1...HEAD
+[0.2.1]: https://github.com/HallonT/kartavla/compare/0.2.0...0.2.1
+[0.2.0]: https://github.com/HallonT/kartavla/compare/0.1.2...0.2.0
+[0.1.2]: https://github.com/HallonT/kartavla/compare/0.1.1...0.1.2
+[0.1.1]: https://github.com/HallonT/kartavla/compare/0.1.0...0.1.1
+[0.1.0]: https://github.com/HallonT/kartavla/releases/tag/0.1.0

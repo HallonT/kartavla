@@ -3,6 +3,7 @@
 
 mod app;
 mod canvas;
+mod dirs;
 mod export;
 mod finish;
 #[cfg(test)]
@@ -26,7 +27,7 @@ mod ui;
 mod units;
 
 fn main() -> eframe::Result {
-    // `artmapper poster.artmap`, and how Windows and Linux pass a
+    // `kartavla poster.artmap`, and how Windows and Linux pass a
     // double-clicked file.
     open_requests::push(std::env::args_os().skip(1).map(Into::into));
     #[cfg(target_os = "macos")]
@@ -34,7 +35,7 @@ fn main() -> eframe::Result {
 
     let options = eframe::NativeOptions {
         viewport: eframe::egui::ViewportBuilder::default()
-            .with_title("ArtMapper")
+            .with_title("Kartavla")
             .with_inner_size([1280.0, 860.0])
             // Asked for outright rather than left to the defaults: on
             // Windows, minimize and maximize have shown up greyed out.
@@ -46,9 +47,9 @@ fn main() -> eframe::Result {
     };
 
     eframe::run_native(
-        "ArtMapper",
+        "Kartavla",
         options,
-        Box::new(|cc| Ok(Box::new(app::ArtMapperApp::new(cc)))),
+        Box::new(|cc| Ok(Box::new(app::KartavlaApp::new(cc)))),
     )
 }
 

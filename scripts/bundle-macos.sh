@@ -1,10 +1,10 @@
 #!/bin/sh
-# Builds dist/ArtMapper.app: the release build, the icon and the .artmap
+# Builds dist/Kartavla.app: the release build, the icon and the .artmap
 # file type.
-#   --install    also replaces /Applications/ArtMapper.app
+#   --install    also replaces /Applications/Kartavla.app
 #   --universal  one app for both Apple Silicon and Intel Macs (needs
 #                `rustup target add aarch64-apple-darwin x86_64-apple-darwin`)
-#   --dmg        also packs the app into dist/ArtMapper-<version>-macos.dmg
+#   --dmg        also packs the app into dist/Kartavla-<version>-macos.dmg
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -21,19 +21,19 @@ for arg in "$@"; do
 done
 
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
-APP=dist/ArtMapper.app
+APP=dist/Kartavla.app
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 if [ "$UNIVERSAL" = yes ]; then
     cargo build --release --target aarch64-apple-darwin
     cargo build --release --target x86_64-apple-darwin
-    lipo -create -output "$APP/Contents/MacOS/artmapper" \
-        target/aarch64-apple-darwin/release/artmapper \
-        target/x86_64-apple-darwin/release/artmapper
+    lipo -create -output "$APP/Contents/MacOS/kartavla" \
+        target/aarch64-apple-darwin/release/kartavla \
+        target/x86_64-apple-darwin/release/kartavla
 else
     cargo build --release
-    cp target/release/artmapper "$APP/Contents/MacOS/"
+    cp target/release/kartavla "$APP/Contents/MacOS/"
 fi
 sed "s/@VERSION@/$VERSION/g" packaging/macos/Info.plist > "$APP/Contents/Info.plist"
 
@@ -58,18 +58,18 @@ if [ "$DMG" = yes ]; then
     STAGE=$(mktemp -d)
     cp -R "$APP" "$STAGE/"
     ln -s /Applications "$STAGE/Applications"
-    IMAGE="dist/ArtMapper-$VERSION-macos.dmg"
+    IMAGE="dist/Kartavla-$VERSION-macos.dmg"
     rm -f "$IMAGE"
-    hdiutil create -quiet -volname ArtMapper -srcfolder "$STAGE" -format UDZO "$IMAGE"
+    hdiutil create -quiet -volname Kartavla -srcfolder "$STAGE" -format UDZO "$IMAGE"
     rm -rf "$STAGE"
     echo "Built $IMAGE"
 fi
 
 if [ "$INSTALL" = yes ]; then
-    rm -rf /Applications/ArtMapper.app
+    rm -rf /Applications/Kartavla.app
     cp -R "$APP" /Applications/
     # Tell Launch Services about the app and its file type right away.
     /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
-        -f /Applications/ArtMapper.app
-    echo "Installed /Applications/ArtMapper.app"
+        -f /Applications/Kartavla.app
+    echo "Installed /Applications/Kartavla.app"
 fi

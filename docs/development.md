@@ -1,12 +1,12 @@
-# Developing ArtMapper
+# Developing Kartavla
 
-How to build ArtMapper from source, publish a release, and how the map data
+How to build Kartavla from source, publish a release, and how the map data
 works inside. For the design decisions and milestones see [plan.md](plan.md);
 ideas for a hosted web version are in [web-plan.md](web-plan.md).
 
 ## Building and running
 
-ArtMapper is written in Rust with [egui](https://github.com/emilk/egui) and
+Kartavla is written in Rust with [egui](https://github.com/emilk/egui) and
 [walkers](https://github.com/podusowski/walkers). It needs Rust stable. With
 Homebrew's `rustup`, put its tools on your `PATH`:
 
@@ -36,7 +36,7 @@ Some tests are ignored by default because they download data or write files:
   and imports Minnesota (about 300 MB) into the app's real cache.
 - `cargo test --release -- --ignored imports_sweden --nocapture` does the same
   for Sweden (about 1.1 GB) and checks the sea around Stockholm. With
-  `ARTMAPPER_PNG_DIR` set it draws central Stockholm there.
+  `KARTAVLA_PNG_DIR` set it draws central Stockholm there.
 - `cargo test --release -- --ignored preset_gallery readme_screenshot` redraws
   the pictures in `docs/images` (Minnesota must be downloaded first).
 - `cargo test -- --ignored app_icon` makes the Mac and Windows icons from
@@ -48,7 +48,7 @@ Some tests are ignored by default because they download data or write files:
 scripts/bundle-macos.sh --install
 ```
 
-builds `dist/ArtMapper.app` (release build, icon, `.artmap` file type), signs it
+builds `dist/Kartavla.app` (release build, icon, `.artmap` file type), signs it
 for this Mac and copies it to `/Applications`. Without `--install` it only
 builds the app; `--dmg` also packs it into a disk image, and `--universal`
 makes one app for both Apple Silicon and Intel Macs.
@@ -56,10 +56,10 @@ makes one app for both Apple Silicon and Intel Macs.
 ## Windows
 
 `build.rs` gives the Windows executable its icon and file details, and
-`packaging/windows/artmapper.iss` is the [Inno Setup](https://jrsoftware.org/isinfo.php)
+`packaging/windows/kartavla.iss` is the [Inno Setup](https://jrsoftware.org/isinfo.php)
 script for the installer. It asks whether to install for the current user
 (no administrator rights needed) or for everyone, and makes `.artmap` files
-open in ArtMapper.
+open in Kartavla.
 
 ## Releases
 

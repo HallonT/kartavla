@@ -57,7 +57,7 @@ mod tests {
 
     #[test]
     fn writes_a_png_with_its_resolution() {
-        let path = std::env::temp_dir().join(format!("artmapper-{}.png", std::process::id()));
+        let path = std::env::temp_dir().join(format!("kartavla-{}.png", std::process::id()));
         write(&sample_scene(), &Style::classic(), 300, &path).unwrap();
         let decoder = png::Decoder::new(std::io::BufReader::new(File::open(&path).unwrap()));
         let reader = decoder.read_info().unwrap();

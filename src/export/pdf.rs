@@ -161,7 +161,7 @@ pub fn write(scene: &Scene, style: &Style) -> Vec<u8> {
     pdf.document_info(info)
         .title(TextStr("Map poster"))
         .subject(TextStr("Map data © OpenStreetMap contributors"))
-        .creator(TextStr("ArtMapper"));
+        .creator(TextStr("Kartavla"));
     pdf.finish()
 }
 

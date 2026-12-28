@@ -470,7 +470,7 @@ mod tests {
     }
 
     fn tempdir(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("artmapper-test-download-{name}"));
+        let dir = std::env::temp_dir().join(format!("kartavla-test-download-{name}"));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -481,7 +481,7 @@ mod tests {
     #[test]
     #[ignore = "downloads from Geofabrik"]
     fn downloads_monaco() {
-        let dir = std::env::temp_dir().join("artmapper-test-geofabrik");
+        let dir = std::env::temp_dir().join("kartavla-test-geofabrik");
         let index = Index::load(&dir, crate::app::USER_AGENT).unwrap();
         let monaco = index.find(43.735, 7.42).unwrap();
         assert_eq!(monaco.id, "monaco");

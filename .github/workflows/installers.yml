@@ -67,20 +67,20 @@ jobs:
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
-          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" packaging\windows\artmapper.iss
+          & $iscc "/DAppVersion=${{ steps.version.outputs.version }}" packaging\windows\kartavla.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Make the zip
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dist\ArtMapper | Out-Null
-          Copy-Item target\release\artmapper.exe dist\ArtMapper\ArtMapper.exe
-          Copy-Item LICENSE dist\ArtMapper\LICENSE.txt
-          Compress-Archive -Path dist\ArtMapper -DestinationPath "dist\ArtMapper-${{ steps.version.outputs.version }}-windows.zip"
+          New-Item -ItemType Directory -Force dist\Kartavla | Out-Null
+          Copy-Item target\release\kartavla.exe dist\Kartavla\Kartavla.exe
+          Copy-Item LICENSE dist\Kartavla\LICENSE.txt
+          Compress-Archive -Path dist\Kartavla -DestinationPath "dist\Kartavla-${{ steps.version.outputs.version }}-windows.zip"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ArtMapper-windows
+          name: Kartavla-windows
           path: |
             dist/*.exe
             dist/*.zip
@@ -112,11 +112,11 @@ jobs:
         run: scripts/bundle-macos.sh --universal --dmg
 
       - name: Check the app runs on both kinds of Mac
-        run: lipo -archs dist/ArtMapper.app/Contents/MacOS/artmapper | grep -q "x86_64 arm64"
+        run: lipo -archs dist/Kartavla.app/Contents/MacOS/kartavla | grep -q "x86_64 arm64"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ArtMapper-macos
+          name: Kartavla-macos
           path: dist/*.dmg
 
       - name: Attach to the release

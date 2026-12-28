@@ -129,7 +129,7 @@ pub(crate) mod tests {
     }
 
     /// Exports a 50 × 70 cm Minneapolis poster in every format from the
-    /// imported Minnesota region into `ARTMAPPER_EXPORT_DIR`:
+    /// imported Minnesota region into `KARTAVLA_EXPORT_DIR`:
     /// `cargo test --release -- --ignored exports_minneapolis --nocapture`.
     #[test]
     #[ignore = "needs the imported Minnesota region"]
@@ -140,9 +140,9 @@ pub(crate) mod tests {
         use crate::osm::tile::tiles_covering;
 
         let dir: std::path::PathBuf =
-            std::env::var("ARTMAPPER_EXPORT_DIR").map_or_else(|_| std::env::temp_dir(), Into::into);
+            std::env::var("KARTAVLA_EXPORT_DIR").map_or_else(|_| std::env::temp_dir(), Into::into);
         let ctx = eframe::egui::Context::default();
-        let mut store = TileStore::new(crate::app::cache_dir());
+        let mut store = TileStore::new(crate::dirs::cache_dir());
         let mut canvas = PosterCanvas::new(44.9778, -93.2650);
         canvas.meters_per_mm = 25.0;
         let b = canvas.bounds();

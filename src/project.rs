@@ -65,10 +65,10 @@ impl Project {
         let text = std::fs::read_to_string(path)
             .map_err(|e| format!("Could not open {}: {e}", path.display()))?;
         let project: Project = serde_json::from_str(&text)
-            .map_err(|e| format!("{} is not an ArtMapper project: {e}", path.display()))?;
+            .map_err(|e| format!("{} is not a Kartavla project: {e}", path.display()))?;
         if project.version > VERSION {
             return Err(format!(
-                "{} was saved by a newer ArtMapper (format {}).",
+                "{} was saved by a newer Kartavla (format {}).",
                 path.display(),
                 project.version
             ));
@@ -93,7 +93,7 @@ mod tests {
         let project = Project::new(canvas, Preset::Night.style(), finish);
 
         let path =
-            std::env::temp_dir().join(format!("artmapper-test-{}.artmap", std::process::id()));
+            std::env::temp_dir().join(format!("kartavla-test-{}.artmap", std::process::id()));
         project.save(&path).unwrap();
         let loaded = Project::load(&path).unwrap();
         let _ = std::fs::remove_file(&path);
@@ -135,7 +135,7 @@ mod tests {
         );
         project.version = VERSION + 1;
         let path =
-            std::env::temp_dir().join(format!("artmapper-newer-{}.artmap", std::process::id()));
+            std::env::temp_dir().join(format!("kartavla-newer-{}.artmap", std::process::id()));
         project.save(&path).unwrap();
         let result = Project::load(&path);
         let _ = std::fs::remove_file(&path);

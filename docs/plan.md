@@ -1,4 +1,4 @@
-# ArtMapper – Plan
+# Kartavla – Plan
 
 A desktop app for making minimalist map posters (mainly black and white) from
 OpenStreetMap data. The first target is the Twin Cities (Minneapolis–St. Paul, MN).

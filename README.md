@@ -1,45 +1,48 @@
-# ArtMapper
+# Kartavla
 
 Make minimalist map posters for your wall from OpenStreetMap data. Pick a place,
 choose the paper size and scale, style the map, add a caption, and export a
 print-ready PDF, SVG or PNG. The posters are drawn from real map data on your
 own computer; nothing is generated.
 
-![ArtMapper previewing a 50 × 70 cm Minneapolis poster](docs/images/window.png)
+Kartavla was called ArtMapper up to version 0.2.1. The name is Swedish: *karta*
+(map) + *tavla* (picture on the wall).
+
+![Kartavla previewing a 50 × 70 cm Minneapolis poster](docs/images/window.png)
 
 ## Download
 
 Get the latest version from the
-[Releases](https://github.com/hallonterror/artmapper/releases) page.
+[Releases](https://github.com/HallonT/kartavla/releases) page.
 
 ### macOS
 
-Download `ArtMapper-….dmg`, open it and drag ArtMapper to Applications. It runs
+Download `Kartavla-….dmg`, open it and drag Kartavla to Applications. It runs
 on both Apple Silicon and Intel Macs.
 
 The app isn't signed by Apple, so the first time you open it macOS says it
 can't check it for malware. Click **Done**, then go to **System Settings →
-Privacy & Security** and click **Open Anyway** next to ArtMapper. After that it
+Privacy & Security** and click **Open Anyway** next to Kartavla. After that it
 opens normally.
 
-If macOS instead says ArtMapper "is damaged and can't be opened", it was
+If macOS instead says Kartavla "is damaged and can't be opened", it was
 quarantined on download. This clears it:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/ArtMapper.app
+xattr -dr com.apple.quarantine /Applications/Kartavla.app
 ```
 
 ### Windows
 
-Download `ArtMapper-Setup-….exe` and run it. It first asks whether to install
+Download `Kartavla-Setup-….exe` and run it. It first asks whether to install
 for you only or for everyone on the computer; installing for you only needs no
-administrator rights. It adds ArtMapper to the Start menu and makes `.artmap`
+administrator rights. It adds Kartavla to the Start menu and makes `.artmap`
 files open in it.
 
 The installer isn't signed. Depending on your settings, Windows may stop it
 with "Windows protected your PC"; if so, choose **More info**, then **Run
 anyway**. If you'd rather not install anything, the zip next to it holds the
-bare `ArtMapper.exe`.
+bare `Kartavla.exe`.
 
 ### Linux and others
 
@@ -113,7 +116,7 @@ The frame on the map shows all of this live while you place the poster.
 **Units** under **Poster** switches everything between metric and imperial: the
 paper sizes on offer (50 × 70 cm and A3, or 18 × 24 in and Letter), the size
 fields, the scale, the margin, line widths (millimetres or points) and the
-caption sizes. ArtMapper remembers the choice. Project files are the same
+caption sizes. Kartavla remembers the choice. Project files are the same
 either way, so a poster made in one opens fine in the other.
 
 ## Export
@@ -132,17 +135,17 @@ Text is turned into outlines, so the files print the same without the fonts.
   openstreetmap.org, only a guide for placing the poster. The poster itself is
   drawn from the downloaded regions.
 - **Where data is kept.** Downloaded regions take a few hundred MB each, in
-  `~/Library/Caches/ArtMapper` on macOS and `%LOCALAPPDATA%\ArtMapper\cache` on
+  `~/Library/Caches/Kartavla` on macOS and `%LOCALAPPDATA%\Kartavla\cache` on
   Windows. You can also import any `.osm.pbf` extract under **Map data**.
 - **The sea.** Regions downloaded with version 0.1.1 or earlier have no sea, so
   coastal water stays the paper colour. **Map data** offers to download them
   again.
-- **Behind a company proxy.** ArtMapper uses your computer's certificates and,
+- **Behind a company proxy.** Kartavla uses your computer's certificates and,
   on Windows, its proxy settings, so it works where your browser does.
 
 ## Licence and credits
 
-ArtMapper is free and open source under the [MIT License](LICENSE). Building it
+Kartavla is free and open source under the [MIT License](LICENSE). Building it
 from source, releases and how it works inside are in
 [docs/development.md](docs/development.md).
 

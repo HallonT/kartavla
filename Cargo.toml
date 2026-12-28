@@ -1,10 +1,10 @@
 [package]
-name = "artmapper"
+name = "kartavla"
 version = "0.2.2"
 edition = "2024"
 description = "Minimalist map posters from OpenStreetMap data"
 license = "MIT"
-repository = "https://github.com/hallonterror/artmapper"
+repository = "https://github.com/HallonT/kartavla"
 readme = "README.md"
 
 [dependencies]

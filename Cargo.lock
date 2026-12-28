@@ -244,37 +244,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
-name = "artmapper"
-version = "0.2.2"
-dependencies = [
- "block2 0.5.1",
- "directories",
- "eframe",
- "egui_kittest",
- "epaint_default_fonts",
- "flate2",
- "fontdb",
- "objc2 0.5.3",
- "objc2-app-kit 0.2.2",
- "objc2-foundation 0.2.2",
- "osmpbf",
- "pdf-writer",
- "png",
- "postcard",
- "rayon",
- "resvg",
- "rfd",
- "serde",
- "serde_json",
- "tiny-skia 0.12.0",
- "ttf-parser",
- "ureq",
- "walkers",
- "winresource",
- "zstd",
-]
-
-[[package]]
 name = "as-raw-xcb-connection"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2398,6 +2367,37 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "kartavla"
+version = "0.2.2"
+dependencies = [
+ "block2 0.5.1",
+ "directories",
+ "eframe",
+ "egui_kittest",
+ "epaint_default_fonts",
+ "flate2",
+ "fontdb",
+ "objc2 0.5.3",
+ "objc2-app-kit 0.2.2",
+ "objc2-foundation 0.2.2",
+ "osmpbf",
+ "pdf-writer",
+ "png",
+ "postcard",
+ "rayon",
+ "resvg",
+ "rfd",
+ "serde",
+ "serde_json",
+ "tiny-skia 0.12.0",
+ "ttf-parser",
+ "ureq",
+ "walkers",
+ "winresource",
+ "zstd",
 ]
 
 [[package]]

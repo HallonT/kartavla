@@ -504,7 +504,7 @@ mod tests {
     #[ignore = "needs the imported Minnesota region and the Geofabrik index"]
     fn border_tiles_ask_for_the_neighbour() {
         let ctx = egui::Context::default();
-        let cache = crate::app::cache_dir();
+        let cache = crate::dirs::cache_dir();
         let mut store = TileStore::new(cache.clone());
         let mut panel = MapDataPanel::new(cache, crate::app::USER_AGENT);
         let downtown = TileKey {

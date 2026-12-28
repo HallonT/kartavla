@@ -38,12 +38,12 @@ const OPEN: egui::KeyboardShortcut =
 
 /// Sent with every request to OpenStreetMap services, as their usage policies require.
 pub const USER_AGENT: &str = concat!(
-    "ArtMapper/",
+    "Kartavla/",
     env!("CARGO_PKG_VERSION"),
     " (desktop map poster tool)"
 );
 
-pub struct ArtMapperApp {
+pub struct KartavlaApp {
     tiles: HttpTiles,
     map_memory: MapMemory,
     geocoder: Geocoder,
@@ -105,7 +105,7 @@ enum Mode {
     Preview,
 }
 
-impl ArtMapperApp {
+impl KartavlaApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         crate::text::preload();
         crate::ui::kit::apply(&cc.egui_ctx);
@@ -124,7 +124,7 @@ impl ArtMapperApp {
             canvas: PosterCanvas::new(START.0, START.1),
             mode: Mode::Place,
             style: Style::classic(),
-            tile_store: TileStore::new(cache_dir()),
+            tile_store: TileStore::new(crate::dirs::cache_dir()),
             tile_status: None,
             preview: PreviewRenderer::default(),
             view_pixels_per_meter: None,
@@ -133,7 +133,7 @@ impl ArtMapperApp {
             settings: Settings::load(),
             project_path: None,
             project_message: None,
-            data_panel: MapDataPanel::new(cache_dir(), USER_AGENT),
+            data_panel: MapDataPanel::new(crate::dirs::cache_dir(), USER_AGENT),
             export_panel: ExportPanel::default(),
             finish: Finish::default(),
             frame_overlay: overlay::FrameOverlay::default(),
@@ -289,7 +289,7 @@ impl ArtMapperApp {
     fn project_ui(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.set_min_height(kit::ROW_HEIGHT + 4.0);
-            ui.label(egui::RichText::new("ArtMapper").font(kit::semibold(15.0)));
+            ui.label(egui::RichText::new("Kartavla").font(kit::semibold(15.0)));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .button("Save as…")
@@ -482,9 +482,9 @@ impl ArtMapperApp {
             .and_then(|p| p.file_stem())
             .map(|s| s.to_string_lossy().into_owned());
         let title = match (name, self.has_changes()) {
-            (Some(name), true) => format!("{name} — edited — ArtMapper"),
-            (Some(name), false) => format!("{name} — ArtMapper"),
-            (None, _) => "ArtMapper".to_owned(),
+            (Some(name), true) => format!("{name} — edited — Kartavla"),
+            (Some(name), false) => format!("{name} — Kartavla"),
+            (None, _) => "Kartavla".to_owned(),
         };
         if title != self.window_title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
@@ -494,7 +494,7 @@ impl ArtMapperApp {
 
     fn open_project(&mut self) {
         if let Some(path) = rfd::FileDialog::new()
-            .add_filter("ArtMapper project", &[project::EXTENSION])
+            .add_filter("Kartavla project", &[project::EXTENSION])
             .pick_file()
         {
             self.open_path(path);
@@ -545,7 +545,7 @@ impl ArtMapperApp {
                     dialog = dialog.set_directory(dir);
                 }
                 let Some(path) = dialog
-                    .add_filter("ArtMapper project", &[project::EXTENSION])
+                    .add_filter("Kartavla project", &[project::EXTENSION])
                     .set_file_name(suggested)
                     .save_file()
                 else {
@@ -680,21 +680,15 @@ fn file_name(path: &std::path::Path) -> Option<String> {
     Some(path.file_name()?.to_string_lossy().into_owned())
 }
 
-pub fn cache_dir() -> PathBuf {
-    directories::ProjectDirs::from("", "", "ArtMapper")
-        .map(|dirs| dirs.cache_dir().to_path_buf())
-        .unwrap_or_else(|| std::env::temp_dir().join("ArtMapper"))
-}
-
 fn http_options() -> HttpOptions {
     HttpOptions {
-        cache: Some(cache_dir().join("tiles")),
+        cache: Some(crate::dirs::cache_dir().join("tiles")),
         user_agent: Some(walkers::HeaderValue::from_static(USER_AGENT)),
         ..Default::default()
     }
 }
 
-impl eframe::App for ArtMapperApp {
+impl eframe::App for KartavlaApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.settings.units.publish(ui.ctx());
         self.handle_window(ui.ctx());
@@ -776,7 +770,7 @@ impl eframe::App for ArtMapperApp {
     }
 }
 
-impl ArtMapperApp {
+impl KartavlaApp {
     /// When the map area changes size (the window is resized or maximized,
     /// or the side panel dragged), the frame grows or shrinks with it.
     /// Zooming the map by as much keeps the poster on exactly the same
@@ -993,9 +987,9 @@ mod focus_tests {
         let ctx = egui::Context::default();
         ctx.enable_accesskit();
         let cc = eframe::CreationContext::_new_kittest(ctx.clone());
-        let mut app = ArtMapperApp::new(&cc);
+        let mut app = KartavlaApp::new(&cc);
         let mut frame = eframe::Frame::_new_kittest();
-        let mut run = |app: &mut ArtMapperApp, events, height| {
+        let mut run = |app: &mut KartavlaApp, events, height| {
             let mut out = ctx.run_ui(input(events, height), |ui| {
                 eframe::App::ui(app, ui, &mut frame)
             });
@@ -1044,7 +1038,7 @@ mod focus_tests {
     fn fills_in_the_caption() {
         let ctx = egui::Context::default();
         let cc = eframe::CreationContext::_new_kittest(ctx.clone());
-        let mut app = ArtMapperApp::new(&cc);
+        let mut app = KartavlaApp::new(&cc);
         let mut frame = eframe::Frame::_new_kittest();
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(15);
         while app.finish.caption.detail.is_empty() {
@@ -1082,7 +1076,7 @@ mod panel_tests {
                 .with_pixels_per_point(2.0)
                 .with_accessibility_check(false)
                 .build_eframe(|cc| {
-                    let mut app = ArtMapperApp::new(cc);
+                    let mut app = KartavlaApp::new(cc);
                     app.finish.caption.auto = Default::default();
                     app.finish.caption.title = "MINNEAPOLIS–SAINT PAUL METROPOLITAN".into();
                     app.finish.caption.subtitle = "44.9778° N · 93.2650° W".into();
@@ -1104,7 +1098,7 @@ mod panel_tests {
     fn project_buttons_fit_the_narrowest_panel() {
         let ctx = egui::Context::default();
         kit::apply(&ctx);
-        let app = ArtMapperApp::new(&eframe::CreationContext::_new_kittest(ctx));
+        let app = KartavlaApp::new(&eframe::CreationContext::_new_kittest(ctx));
         // The panel's narrowest content width, less its margins (12 a side)
         // and scroll bar (10), plus the harness's own margins (8 a side).
         let width = PANEL_MIN - 24.0 - 10.0 + 16.0;
@@ -1112,9 +1106,9 @@ mod panel_tests {
             .with_size(egui::vec2(width, 80.0))
             .with_context_setup(kit::apply)
             .with_accessibility_check(false)
-            .build_ui_state(|ui, app: &mut ArtMapperApp| app.project_ui(ui), app);
+            .build_ui_state(|ui, app: &mut KartavlaApp| app.project_ui(ui), app);
         harness.run_steps(2);
-        let name = harness.get_by_label("ArtMapper").rect();
+        let name = harness.get_by_label("Kartavla").rect();
         let open = harness.get_by_label("Open…").rect();
         let save_as = harness.get_by_label("Save as…").rect();
         let save = harness.get_by_label("Save").rect();
@@ -1136,7 +1130,7 @@ mod resize_tests {
             let mut harness = egui_kittest::Harness::builder()
                 .with_size(egui::vec2(1100.0, 760.0))
                 .with_accessibility_check(false)
-                .build_eframe(|cc| ArtMapperApp::new(cc));
+                .build_eframe(|cc| KartavlaApp::new(cc));
             harness.run_steps(5);
             if preview {
                 harness.state_mut().mode = Mode::Preview;
@@ -1165,7 +1159,7 @@ mod resize_tests {
 mod unsaved_tests {
     use super::*;
 
-    fn frame(ctx: &egui::Context, app: &mut ArtMapperApp, close: bool) -> egui::FullOutput {
+    fn frame(ctx: &egui::Context, app: &mut KartavlaApp, close: bool) -> egui::FullOutput {
         let mut input = egui::RawInput {
             screen_rect: Some(egui::Rect::from_min_size(
                 egui::Pos2::ZERO,
@@ -1197,7 +1191,7 @@ mod unsaved_tests {
     fn closing_asks_only_when_something_changed() {
         let ctx = egui::Context::default();
         let cc = eframe::CreationContext::_new_kittest(ctx.clone());
-        let mut app = ArtMapperApp::new(&cc);
+        let mut app = KartavlaApp::new(&cc);
         app.finish.caption.auto = Default::default();
         for _ in 0..5 {
             frame(&ctx, &mut app, false);
@@ -1220,17 +1214,17 @@ mod look {
     use super::*;
 
     /// Draws the window offscreen to a PNG, to look at the side panel:
-    /// `ARTMAPPER_SHOT=/tmp/x.png cargo test -- --ignored window_screenshot`.
+    /// `KARTAVLA_SHOT=/tmp/x.png cargo test -- --ignored window_screenshot`.
     #[test]
     #[ignore = "writes a picture for a person to look at"]
     fn window_screenshot() {
-        let path = std::env::var("ARTMAPPER_SHOT").unwrap_or("window.png".into());
+        let path = std::env::var("KARTAVLA_SHOT").unwrap_or("window.png".into());
         let mut harness = egui_kittest::Harness::builder()
             .with_size(egui::vec2(1100.0, 1500.0))
             .with_accessibility_check(false)
             .with_pixels_per_point(2.0)
             .build_eframe(|cc| {
-                let mut app = ArtMapperApp::new(cc);
+                let mut app = KartavlaApp::new(cc);
                 app.finish.caption.auto = Default::default();
                 app.finish.caption.title = "MINNEAPOLIS".into();
                 app
@@ -1248,17 +1242,17 @@ mod look {
 
     /// The window as shown in the readme: a Minneapolis poster in Preview.
     /// `cargo test --release -- --ignored readme_screenshot`, which writes
-    /// `docs/images/window.png` (or `ARTMAPPER_SHOT`).
+    /// `docs/images/window.png` (or `KARTAVLA_SHOT`).
     #[test]
     #[ignore = "needs the imported Minnesota region; writes the readme picture"]
     fn readme_screenshot() {
-        let path = std::env::var("ARTMAPPER_SHOT").unwrap_or("docs/images/window.png".into());
+        let path = std::env::var("KARTAVLA_SHOT").unwrap_or("docs/images/window.png".into());
         let mut harness = egui_kittest::Harness::builder()
             .with_size(egui::vec2(1280.0, 860.0))
             .with_accessibility_check(false)
             .with_pixels_per_point(2.0)
             .build_eframe(|cc| {
-                let mut app = ArtMapperApp::new(cc);
+                let mut app = KartavlaApp::new(cc);
                 app.canvas.center_lat = 44.9640;
                 app.canvas.meters_per_mm = 28.0;
                 app.finish.caption.auto = Default::default();

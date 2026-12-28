@@ -37,7 +37,7 @@ mod tests {
     #[test]
     #[ignore]
     fn reaches_a_site_through_the_platform_verifier() {
-        let response = super::agent("artmapper-test")
+        let response = super::agent("kartavla-test")
             .head("https://download.geofabrik.de/index-v1.json")
             .call()
             .expect("the request should succeed");

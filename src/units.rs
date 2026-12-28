@@ -151,7 +151,7 @@ impl Units {
 }
 
 fn id() -> egui::Id {
-    egui::Id::unique("artmapper-units")
+    egui::Id::unique("kartavla-units")
 }
 
 impl Unit {
@@ -216,8 +216,7 @@ pub struct Settings {
 
 impl Settings {
     fn path() -> Option<PathBuf> {
-        directories::ProjectDirs::from("", "", "ArtMapper")
-            .map(|dirs| dirs.config_dir().join("settings.json"))
+        crate::dirs::config_dir().map(|dir| dir.join("settings.json"))
     }
 
     /// The saved settings, or the defaults if there are none.
