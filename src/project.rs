@@ -8,7 +8,9 @@ use crate::canvas::PosterCanvas;
 use crate::finish::Finish;
 use crate::style::Style;
 
-pub const EXTENSION: &str = "artmap";
+pub const EXTENSION: &str = "kartavla";
+/// What the app opens: also its files from when it was called ArtMapper.
+pub const OPEN_EXTENSIONS: &[&str] = &[EXTENSION, "artmap"];
 const VERSION: u32 = 1;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -93,7 +95,7 @@ mod tests {
         let project = Project::new(canvas, Preset::Night.style(), finish);
 
         let path =
-            std::env::temp_dir().join(format!("kartavla-test-{}.artmap", std::process::id()));
+            std::env::temp_dir().join(format!("kartavla-test-{}.{EXTENSION}", std::process::id()));
         project.save(&path).unwrap();
         let loaded = Project::load(&path).unwrap();
         let _ = std::fs::remove_file(&path);
@@ -135,7 +137,7 @@ mod tests {
         );
         project.version = VERSION + 1;
         let path =
-            std::env::temp_dir().join(format!("kartavla-newer-{}.artmap", std::process::id()));
+            std::env::temp_dir().join(format!("kartavla-newer-{}.{EXTENSION}", std::process::id()));
         project.save(&path).unwrap();
         let result = Project::load(&path);
         let _ = std::fs::remove_file(&path);

@@ -36,7 +36,7 @@ xattr -dr com.apple.quarantine /Applications/Kartavla.app
 
 Download `Kartavla-Setup-….exe` and run it. It first asks whether to install
 for you only or for everyone on the computer; installing for you only needs no
-administrator rights. It adds Kartavla to the Start menu and makes `.artmap`
+administrator rights. It adds Kartavla to the Start menu and makes `.kartavla`
 files open in it.
 
 The installer isn't signed. Depending on your settings, Windows may stop it
@@ -70,9 +70,10 @@ the end.
 6. **Export** a PDF, SVG or PNG from the **Export** section.
 
 **Open…**, **Save** and **Save as…** in the top-right corner keep a poster as
-an `.artmap` project file. **Save as…** names the new file after the caption,
+a `.kartavla` project file. **Save as…** names the new file after the caption,
 next to the current one, so one poster can start the next. Shortcuts: ⌘O, ⌘S
-and ⇧⌘S (Ctrl on Windows and Linux).
+and ⇧⌘S (Ctrl on Windows and Linux). Projects from ArtMapper (`.artmap`) open
+too.
 
 ## Styles
 

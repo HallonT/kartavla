@@ -8,6 +8,7 @@
 
 # Posters and projects made with the app
 *.artmap
+*.kartavla
 /*.pdf
 /*.svg
 /*.png

@@ -156,7 +156,7 @@ fn image_size(canvas: &PosterCanvas, dpi: u32) -> (u32, u32) {
     (px(canvas.width_mm), px(canvas.height_mm))
 }
 
-/// The saved project's name, "twin-cities.artmap" → "twin-cities.pdf".
+/// The saved project's name, "twin-cities.kartavla" → "twin-cities.pdf".
 /// Else from the caption's title and detail, "minneapolis-minnesota.pdf",
 /// leaving out the coordinates in the subtitle. Else "poster-50x70cm.pdf".
 fn default_name(
@@ -217,7 +217,7 @@ mod tests {
             default_name(&canvas, &finish, None, Format::Png),
             "göteborg.png"
         );
-        let project = Path::new("/posters/Twin Cities.artmap");
+        let project = Path::new("/posters/Twin Cities.kartavla");
         assert_eq!(
             default_name(&canvas, &finish, Some(project), Format::Pdf),
             "Twin Cities.pdf"

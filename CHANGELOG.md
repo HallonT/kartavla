@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ArtMapper is now called Kartavla. Downloaded maps and settings move over
   the first time it starts. On Windows the installer updates ArtMapper in
   place; on a Mac, delete the old ArtMapper app yourself.
+- Project files are now saved as `.kartavla`. Existing `.artmap` files still
+  open, and **Save** keeps them as they are; **Save as…** makes a `.kartavla`.
 
 ## [0.2.1] - 2026-12-12
 

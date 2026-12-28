@@ -27,7 +27,7 @@ mod ui;
 mod units;
 
 fn main() -> eframe::Result {
-    // `kartavla poster.artmap`, and how Windows and Linux pass a
+    // `kartavla poster.kartavla`, and how Windows and Linux pass a
     // double-clicked file.
     open_requests::push(std::env::args_os().skip(1).map(Into::into));
     #[cfg(target_os = "macos")]

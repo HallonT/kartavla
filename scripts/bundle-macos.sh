@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds dist/Kartavla.app: the release build, the icon and the .artmap
+# Builds dist/Kartavla.app: the release build, the icon and the .kartavla
 # file type.
 #   --install    also replaces /Applications/Kartavla.app
 #   --universal  one app for both Apple Silicon and Intel Macs (needs

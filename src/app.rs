@@ -494,7 +494,7 @@ impl KartavlaApp {
 
     fn open_project(&mut self) {
         if let Some(path) = rfd::FileDialog::new()
-            .add_filter("Kartavla project", &[project::EXTENSION])
+            .add_filter("Kartavla project", project::OPEN_EXTENSIONS)
             .pick_file()
         {
             self.open_path(path);
@@ -1024,7 +1024,7 @@ mod focus_tests {
         app.finish.caption.auto = Default::default();
         for (i, c) in ["S", "T", "P"].into_iter().enumerate() {
             // A status row above the caption appears and disappears.
-            app.project_message = (i % 2 == 0).then(|| "Saved poster.artmap".to_owned());
+            app.project_message = (i % 2 == 0).then(|| "Saved poster.kartavla".to_owned());
             run(&mut app, vec![egui::Event::Text(c.into())], 3000.0);
             run(&mut app, vec![], 3000.0);
         }

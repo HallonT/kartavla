@@ -48,7 +48,7 @@ Some tests are ignored by default because they download data or write files:
 scripts/bundle-macos.sh --install
 ```
 
-builds `dist/Kartavla.app` (release build, icon, `.artmap` file type), signs it
+builds `dist/Kartavla.app` (release build, icon, `.kartavla` file type), signs it
 for this Mac and copies it to `/Applications`. Without `--install` it only
 builds the app; `--dmg` also packs it into a disk image, and `--universal`
 makes one app for both Apple Silicon and Intel Macs.
@@ -58,7 +58,7 @@ makes one app for both Apple Silicon and Intel Macs.
 `build.rs` gives the Windows executable its icon and file details, and
 `packaging/windows/kartavla.iss` is the [Inno Setup](https://jrsoftware.org/isinfo.php)
 script for the installer. It asks whether to install for the current user
-(no administrator rights needed) or for everyone, and makes `.artmap` files
+(no administrator rights needed) or for everyone, and makes `.kartavla` files
 open in Kartavla.
 
 ## Releases

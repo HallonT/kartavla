@@ -1,5 +1,5 @@
 //! macOS: receives "open this document" from Finder (double-clicking an
-//! `.artmap` file, or dropping one on the Dock icon).
+//! `.kartavla` file, or dropping one on the Dock icon).
 //!
 //! AppKit hands those to the application delegate's
 //! `application:openURLs:`. The delegate belongs to winit, which does not

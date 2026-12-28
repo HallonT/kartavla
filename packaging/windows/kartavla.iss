@@ -1,7 +1,7 @@
 ; The Windows installer, built with Inno Setup 6 by the GitHub workflow:
 ;   iscc /DAppVersion=0.1.0 packaging\windows\kartavla.iss
 ; after `cargo build --release`. It installs for the current user only (no
-; administrator rights needed), adds a Start menu entry and makes .artmap
+; administrator rights needed), adds a Start menu entry and makes .kartavla
 ; files open in Kartavla.
 
 #ifndef AppVersion
@@ -50,8 +50,11 @@ Name: "{autoprograms}\Kartavla"; Filename: "{app}\Kartavla.exe"
 Name: "{autodesktop}\Kartavla"; Filename: "{app}\Kartavla.exe"; Tasks: desktopicon
 
 [Registry]
-; .artmap project files open in Kartavla. HKA is the current user's
+; .kartavla project files, and .artmap ones from when the app was called
+; ArtMapper, open in Kartavla. HKA is the current user's
 ; registry for a per-user install.
+Root: HKA; Subkey: "Software\Classes\.kartavla"; ValueType: string; ValueName: ""; ValueData: "Kartavla.Project"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.kartavla\OpenWithProgids"; ValueType: string; ValueName: "Kartavla.Project"; ValueData: ""; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\.artmap"; ValueType: string; ValueName: ""; ValueData: "Kartavla.Project"; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\.artmap\OpenWithProgids"; ValueType: string; ValueName: "Kartavla.Project"; ValueData: ""; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\Kartavla.Project"; ValueType: string; ValueName: ""; ValueData: "Kartavla project"; Flags: uninsdeletekey

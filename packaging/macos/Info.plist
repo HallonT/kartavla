@@ -25,7 +25,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 
-	<!-- The .artmap project file type. -->
+	<!-- The .kartavla project file type. -->
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -33,6 +33,27 @@
 			<string>app.kartavla.project</string>
 			<key>UTTypeDescription</key>
 			<string>Kartavla Project</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kartavla</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<!-- Projects from when the app was called ArtMapper. -->
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>app.artmapper.project</string>
+			<key>UTTypeDescription</key>
+			<string>ArtMapper Project</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.json</string>
@@ -58,6 +79,7 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>app.kartavla.project</string>
+				<string>app.artmapper.project</string>
 			</array>
 		</dict>
 	</array>
